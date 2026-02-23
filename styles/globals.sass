@@ -1,0 +1,24 @@
+@use "./vars" as vars
+@use "./typography"
+
+*
+  box-sizing: border-box
+
+html, body
+  margin: 0
+  padding: 0
+
+body
+  min-height: 100dvh
+  background: radial-gradient(circle at top right, #f3dfb6 0%, vars.$color-background 35%)
+  color: vars.$color-text
+  text-rendering: optimizeLegibility
+  -webkit-font-smoothing: antialiased
+
+a
+  color: inherit
+  text-decoration: none
+
+img
+  max-width: 100%
+  display: block

@@ -1,0 +1,62 @@
+@use "../../styles/vars" as vars
+@use "../../styles/mixins" as mixins
+
+.featured
+  padding: clamp(2rem, 5vw, 4rem) vars.$gutter
+
+.featured__title
+  margin: 0 0 1rem
+
+.featured__empty
+  padding: 1rem
+  border: 1px dashed vars.$color-border-strong
+  border-radius: vars.$radius-md
+  color: vars.$color-muted
+
+.featured__grid
+  display: grid
+  gap: 1rem
+  grid-template-columns: repeat(3, minmax(0, 1fr))
+
+.collection-card
+  display: grid
+  min-height: 22rem
+  grid-template-rows: 1fr auto
+  border: 1px solid vars.$color-border
+  border-radius: vars.$radius-md
+  overflow: hidden
+  background: vars.$color-surface
+
+.collection-card__media
+  background: linear-gradient(120deg, vars.$color-accent 0%, vars.$color-surface 100%)
+  background-size: cover
+  background-position: center
+
+.collection-card__body
+  display: grid
+  gap: 0.7rem
+  padding: 1rem
+
+.collection-card__title
+  margin: 0
+  font-size: 1.2rem
+
+.collection-card__copy
+  margin: 0
+  color: vars.$color-muted
+
+.collection-card__link
+  @include mixins.focus-ring
+  justify-self: start
+  text-transform: uppercase
+  font-size: 0.8rem
+  letter-spacing: 0.08em
+  border-bottom: 1px solid currentColor
+
+@media (max-width: 1024px)
+  .featured__grid
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+
+@media (max-width: 700px)
+  .featured__grid
+    grid-template-columns: 1fr
